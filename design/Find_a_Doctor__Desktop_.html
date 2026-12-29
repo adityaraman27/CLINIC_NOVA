@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find a Doctor — ClinicNova</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f901f5b51a9945ab===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'healthcare-blue': '#2563EB',
+        'clinic-teal': '#0D9488',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#134E4A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-token': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-8">
+        <a href="../landing-desktop/LandingPage.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">local_hospital</span>
+          </div>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">ClinicNova</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6" aria-label="Patient Navigation">
+          <a href="../patient-dashboard-desktop/PatientDashboard.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">Dashboard</a>
+          <a href="FindDoctor.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Find a Doctor</a>
+          <a href="../patient-live-queue-desktop/LiveQueueTracking.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">Live Queue</a>
+          <a href="../patient-prescription-desktop/DigitalPrescription.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">Prescriptions</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtNfj59zpznXU-D26kbRQNjeHikwkeeETIyJCjh9-Y_n45Qe751ZH7-M29S7gsBa82pGCCQL6UrDDxp8RmwCWhqRpV6g7kFNxG0xGntLbw2j9wVV-QJYIWue8WZokwlUcI8vHmnPPxIbVo7MNOe9bbzCUpV3vIUNVbDMgQvY2U-M7Turi3elyJ6cX03CoDJxOy1eY5ps0KLlM6G9Y3E0H5hJ6nBYfog86INSb5amL-ND8P8_QmldH7ADotvWhv" alt="Ananya Verma" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="28d15f3fc088388c===../../images/patient_avatar_ananya.jpg">
+        <span class="font-label text-label-lg text-light-on-surface hidden sm:inline" data-design-text-token="label-lg">Ananya Verma</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
+    <div>
+      <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Find a Doctor</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Choose from trusted specialists at ClinicNova Care Centre.</p>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="relative flex items-center md:col-span-2">
+        <span class="material-symbols-outlined text-light-outline text-[20px] absolute left-3 pointer-events-none">search</span>
+        <input type="search" placeholder="Search doctor by name or symptom..." class="w-full rounded border border-light-outline-variant bg-light-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+      </div>
+      <select class="rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+        <option>All Specializations</option>
+        <option>General Medicine</option>
+        <option>Pediatrics</option>
+        <option>Cardiology</option>
+      </select>
+      <select class="rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+        <option>Available Today</option>
+        <option>Fee: Under ₹600</option>
+        <option>Fee: ₹600 – ₹1000</option>
+      </select>
+    </section>
+
+    <!-- Doctor Cards Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <!-- Doctor 1 -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0DRolEm1x5-G4je5xtJBZGgC9BX-eBbm0H3lRxBLRcY5jt5IdqsJxKuy0tZhi5JZuF9AlTf-m8ifu159bBd_-y7QlzQjWskFJv3-NYU4XT_SyrA2HYa55BOgPQsenym4WPvQEsmumNC31FFa1JGMr5mnY8sBkCjd0lezWDfdL4M_Se4QwJqozp1wbyW1cpDLIUpSbm_0_a3ubGu2Wk8lRHwI4ouFqiiKmujRXPOIvmD4xynW1zisda6tPmA" alt="Dr. Aarav Sharma" class="w-16 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="64f37a5fb35c0e6a===../../images/doctor_aarav_sharma.jpg">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm mb-1" data-design-text-token="label-sm">Available Today</span>
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dr. Aarav Sharma</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">General Medicine · 14 yrs exp</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between py-3 border-y border-light-outline-variant">
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Consultation Fee</span>
+          <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹500</span>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Next Available Slots</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">10:30 AM</span>
+            <span class="px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">11:15 AM</span>
+            <span class="px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">12:00 PM</span>
+          </div>
+        </div>
+        <a href="../patient-book-appointment-desktop/BookAppointment.html" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary text-center font-label text-label-lg hover:opacity-95" data-design-text-token="label-lg">Book Appointment</a>
+      </article>
+
+      <!-- Doctor 2 -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcf2S0aBRNO7g2iy_7AeWIsPxFXu4pr_8_ZFFIl-e-LFIJzmrRZWoxR35BHR_t2uNuTFF5tbSngH2-7RaxRHaQKRsPnOg1RPEn6qZRv2Rahkc4cHVysLPrrPuUEpCd0hjLJ-GcIL2IqZXsTjqp-5WPMi7BZCpMlf6hszceWzYzQmFboLi7gBP4dGuslLuRIYjncVxSiP1Zdo3fKMBCc9Ux9zanek2ubdF3yar9C8qT3CNQmyF5msP7m8A" alt="Dr. Priya Nair" class="w-16 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="fabf6a83ad3d0fc6===../../images/doctor_priya_nair.jpg">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm mb-1" data-design-text-token="label-sm">Available Today</span>
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dr. Priya Nair</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pediatrics · 11 yrs exp</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between py-3 border-y border-light-outline-variant">
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Consultation Fee</span>
+          <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹600</span>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Next Available Slots</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">11:00 AM</span>
+            <span class="px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">04:30 PM</span>
+            <span class="px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">05:15 PM</span>
+          </div>
+        </div>
+        <a href="../patient-book-appointment-desktop/BookAppointment.html" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary text-center font-label text-label-lg hover:opacity-95" data-design-text-token="label-lg">Book Appointment</a>
+      </article>
+
+      <!-- Doctor 3 -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKWUsw_fhVmhisqOJ7CoNAeKsN38HYFsVUPjiQtA7zB2eI64KUf-fdNDoT-rQPaan9rWCO7R4JLmjGCAfEyzM1FuEwd11fbqm5s1RA-iTpgkQz_AukwP3hRTeNKM20djWK081cjBYSEfMkinLmM_DamtTwCCW_6HRsydro5pNqkaYPnIVMr83s78LzSUPhwf8xFFTMewvuyI5hwl4Y1M1kCxO6vzedNvN0KWoqK64eKeF85nOeBrrxhkyCRdquCw" alt="Dr. Rohan Deshmukh" class="w-16 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="96d08a2a08285cd6===../../images/doctor_rohan_deshmukh.jpg">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm mb-1" data-design-text-token="label-sm">Afternoon Slot</span>
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dr. Rohan Deshmukh</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cardiology · 16 yrs exp</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between py-3 border-y border-light-outline-variant">
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Consultation Fee</span>
+          <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹900</span>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Next Available Slots</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">02:30 PM</span>
+            <span class="px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">03:15 PM</span>
+            <span class="px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">04:00 PM</span>
+          </div>
+        </div>
+        <a href="../patient-book-appointment-desktop/BookAppointment.html" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary text-center font-label text-label-lg hover:opacity-95" data-design-text-token="label-lg">Book Appointment</a>
+      </article>
+    </section>
+  </main>
+
+
+</body></html>

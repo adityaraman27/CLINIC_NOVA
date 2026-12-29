@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Prescription &amp; Medical History — ClinicNova</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f901f5b51a9945ab===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'healthcare-blue': '#2563EB',
+        'clinic-teal': '#0D9488',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#134E4A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-token': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-8">
+        <a href="../landing-desktop/LandingPage.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">local_hospital</span>
+          </div>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">ClinicNova</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6" aria-label="Patient Navigation">
+          <a href="../patient-dashboard-desktop/PatientDashboard.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">Dashboard</a>
+          <a href="../patient-find-doctor-desktop/FindDoctor.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">Find a Doctor</a>
+          <a href="../patient-live-queue-desktop/LiveQueueTracking.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">Live Queue</a>
+          <a href="DigitalPrescription.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Prescriptions</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtNfj59zpznXU-D26kbRQNjeHikwkeeETIyJCjh9-Y_n45Qe751ZH7-M29S7gsBa82pGCCQL6UrDDxp8RmwCWhqRpV6g7kFNxG0xGntLbw2j9wVV-QJYIWue8WZokwlUcI8vHmnPPxIbVo7MNOe9bbzCUpV3vIUNVbDMgQvY2U-M7Turi3elyJ6cX03CoDJxOy1eY5ps0KLlM6G9Y3E0H5hJ6nBYfog86INSb5amL-ND8P8_QmldH7ADotvWhv" alt="Ananya Verma" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="28d15f3fc088388c===../../images/patient_avatar_ananya.jpg">
+        <span class="font-label text-label-lg text-light-on-surface hidden sm:inline" data-design-text-token="label-lg">Ananya Verma</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left: Consultation History List -->
+    <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4">
+      <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Medical History</h2>
+      <div class="flex flex-col gap-2.5">
+        <button type="button" class="text-left p-3.5 rounded border-2 border-light-primary bg-light-primary-container flex flex-col gap-1">
+          <div class="flex justify-between items-center">
+            <span class="font-title text-title-md text-light-on-primary-container">Viral Upper Respiratory</span>
+            <span class="font-label text-label-sm text-light-on-primary-container tabular-nums">14 Nov 2026</span>
+          </div>
+          <span class="font-body text-body-md text-light-on-primary-container">Dr. Aarav Sharma · General Med</span>
+        </button>
+        <button type="button" class="text-left p-3.5 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low flex flex-col gap-1">
+          <div class="flex justify-between items-center">
+            <span class="font-title text-title-md text-light-on-surface">Routine Wellness Check</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">02 Aug 2026</span>
+          </div>
+          <span class="font-body text-body-md text-light-on-surface-variant">Dr. Aarav Sharma · General Med</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right: Digital Prescription Document -->
+    <article class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 shadow-sm flex flex-col gap-6">
+      <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-light-outline-variant">
+        <div>
+          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Digital Prescription</span>
+          <h1 class="font-headline text-headline-md text-light-on-surface mt-1" data-design-text-token="headline-md">ClinicNova Care Centre</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">100 Feet Road, Indiranagar, Bengaluru · Reg: KA-MED-2026-884</p>
+        </div>
+        <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          <span data-design-text-token="label-lg">Download Prescription</span>
+        </button>
+      </div>
+
+      <!-- Doctor & Patient Info -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded bg-light-surface border border-light-outline-variant">
+        <div>
+          <span class="font-label text-label-sm text-light-on-surface-variant block">Prescribing Doctor</span>
+          <p class="font-title text-title-md text-light-on-surface">Dr. Aarav Sharma (MBBS, MD)</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">General Medicine · KMC-49201</p>
+        </div>
+        <div>
+          <span class="font-label text-label-sm text-light-on-surface-variant block">Patient Details</span>
+          <p class="font-title text-title-md text-light-on-surface">Ananya Verma · 29 yrs, Female</p>
+          <p class="font-body text-body-md text-light-on-surface-variant tabular-nums">Date: 14 Nov 2026 · ID: CN-2026-00089</p>
+        </div>
+      </div>
+
+      <!-- Diagnosis -->
+      <div>
+        <h2 class="font-title text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Diagnosis</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Acute Viral Pharyngitis with mild pyrexia. No secondary bacterial signs.</p>
+      </div>
+
+      <!-- Medicines Table -->
+      <div class="border border-light-outline-variant rounded-md overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Medicine</th>
+              <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Dosage</th>
+              <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Frequency</th>
+              <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Duration</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+            <tr>
+              <td class="px-4 py-3 font-title text-title-md text-light-on-surface">Tab. Paracetamol 650mg</td>
+              <td class="px-4 py-3">1 Tablet</td>
+              <td class="px-4 py-3">SOS (for fever &gt; 100°F)</td>
+              <td class="px-4 py-3 tabular-nums">3 Days</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-title text-title-md text-light-on-surface">Tab. Cetirizine 10mg</td>
+              <td class="px-4 py-3">1 Tablet</td>
+              <td class="px-4 py-3">Once daily (Night)</td>
+              <td class="px-4 py-3 tabular-nums">5 Days</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-title text-title-md text-light-on-surface">Warm Saline Gargle</td>
+              <td class="px-4 py-3">100 ml</td>
+              <td class="px-4 py-3">Twice daily</td>
+              <td class="px-4 py-3 tabular-nums">5 Days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Instructions & Follow-up -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <div class="p-4 rounded bg-light-surface border border-light-outline-variant">
+          <h3 class="font-title text-title-md text-light-on-surface mb-1">Doctor Instructions</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">Stay hydrated, take adequate rest, and avoid cold beverages for 5 days.</p>
+        </div>
+        <div class="p-4 rounded bg-light-secondary-container text-light-on-secondary-container">
+          <h3 class="font-title text-title-md mb-1">Follow-up Date</h3>
+          <p class="font-body text-body-md tabular-nums">21 Nov 2026 (if fever persists beyond 72 hrs)</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+
+</body></html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicNova — Smarter Clinics. Better Patient Experiences.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f901f5b51a9945ab===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'healthcare-blue': '#2563EB',
+        'clinic-teal': '#0D9488',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#134E4A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-token': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">local_hospital</span>
+        </div>
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">ClinicNova</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
+        <a href="#top" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Home</a>
+        <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">How It Works</a>
+        <a href="#features" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">Features</a>
+        <a href="#for-clinics" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">For Clinics</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden sm:inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label="Language Selector">
+          <button type="button" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm" data-design-text-token="label-sm">EN</button>
+          <button type="button" class="px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface" data-design-text-token="label-sm">हिंदी</button>
+        </div>
+        <a href="../auth-login/RoleLogin.html" class="px-3 sm:px-4 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">Login</a>
+        <a href="../patient-book-appointment-desktop/BookAppointment.html" class="px-3 sm:px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change" data-design-text-token="label-lg">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-outlined text-[16px]">verified</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Smarter Clinics. Better Patient Experiences.</span>
+        </div>
+        <h1 class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+          Your Healthcare Journey, Simplified.
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          Book appointments, track your queue, know your waiting time, and manage your healthcare journey — all in one place. Designed for modern Indian clinics and patients.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="../patient-book-appointment-desktop/BookAppointment.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_add_on</span>
+            <span data-design-text-token="label-lg">Book an Appointment</span>
+          </a>
+          <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Explore How It Works</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-6 pt-4 border-t border-light-outline-variant">
+          <div>
+            <p class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">100%</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Live Token Clarity</p>
+          </div>
+          <div>
+            <p class="font-headline text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">~35 min</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Wait-Time Accuracy</p>
+          </div>
+          <div>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">4 Roles</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Connected Care</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZVclRjHrdWqFnEAlElm4jk0iynxltfL2hPEUwwKKqNydFPHRAKGSc8rIWTdf8ST2yMOmCjUdlUv6qKsT952HT974ucf9aaYRH3rToGv6OnQUPe1vrj2D2_C1vhichmfGW2XeBgP5NMr72BN7kUUmmajlVyBkeDdEES_2Kl866TFY1fnGIZhxZ2iKHAj8PtlRkNLQ8lcAWCCOFBHhTyhU2434q4eKAJEJFT85acdsePhEJyt4mBZz1mubA" alt="Patient tracking live clinic queue on smartphone" class="w-full h-[380px] object-cover rounded-md" data-stitch-original-src="16b75dec4916e841===../../images/hero_patient_queue.jpg">
+          <div class="mt-4 p-4 rounded bg-light-surface flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">Token A025</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Dr. Aarav Sharma</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Currently Serving A018 · 6 ahead</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Est. 35 min</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features (6 Cards) -->
+    <section id="features" class="bg-light-surface-container-lowest border-y border-light-outline-variant py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-2xl mb-10">
+          <h2 class="font-headline text-headline-lg text-light-on-surface mb-2" data-design-text-token="headline-lg">Everything a Modern Clinic Needs</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Built around open-source reliability with zero external SMS, OTP, or payment friction.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">event_available</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Easy Appointment Booking</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">5-step guided booking with doctor search, date picker, and instant slot confirmation.</p>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">confirmation_number</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Smart Digital Tokens</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Automatic sequential token numbers and unique appointment IDs without QR clutter.</p>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">groups</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Live Queue Tracking</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Real-time queue progress showing currently serving token and patients ahead.</p>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">schedule</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Intelligent Waiting-Time Prediction</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Rule-based wait estimates calculated from consultation pace, queue depth, and delays.</p>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">clinical_notes</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Digital Medical Records</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Chronological consultation history, lab recommendations, and downloadable prescriptions.</p>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">route</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Seamless Patient Journey</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">End-to-end visibility from check-in to consultation completion and follow-up.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works (5 Steps) -->
+    <section id="how-it-works" class="max-w-7xl mx-auto px-6 py-16">
+      <div class="max-w-2xl mb-10">
+        <h2 class="font-headline text-headline-lg text-light-on-surface mb-2" data-design-text-token="headline-lg">How It Works</h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Five clear steps from booking at home to walking out with your digital prescription.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Step 1</span>
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Register or Login</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Simple email and password sign-in with English or Hindi support.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Step 2</span>
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Find a Doctor</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Filter by specialization, availability, and consultation fee.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Step 3</span>
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Book Appointment</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pick your slot and receive your sequential Token Number.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span class="font-mono text-mono-md text-light-secondary" data-design-text-token="mono-md">Step 4</span>
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Track Your Queue</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Monitor live token movement and arrival recommendations.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span class="font-mono text-mono-md text-light-secondary" data-design-text-token="mono-md">Step 5</span>
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Complete Consultation</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Receive your digital prescription and share visit feedback.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits & Role Access -->
+    <section id="for-clinics" class="bg-light-surface-container-lowest border-t border-light-outline-variant py-16">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">For Patients</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Arrive right on time, avoid crowded waiting rooms, and access every prescription digitally.</p>
+          <a href="../patient-dashboard-desktop/PatientDashboard.html" class="mt-auto font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Open Patient Portal →</a>
+        </div>
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">For Doctors</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Distraction-free consultation workspace with patient history, allergies, and fast prescription builder.</p>
+          <a href="../doctor-consultation-desktop/DoctorConsultation.html" class="mt-auto font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Open Doctor Workspace →</a>
+        </div>
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">For Reception &amp; Admins</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Manual check-in, walk-in tokens, bilingual waiting-room display, and clinic-wide analytics.</p>
+          <a href="../receptionist-queue-desktop/ReceptionistQueue.html" class="mt-auto font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Open Reception Desk →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">© 2026 ClinicNova Care Centre · Indiranagar, Bengaluru</p>
+      <div class="flex items-center gap-6">
+        <a href="#features" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm">Privacy Policy</a>
+        <a href="#how-it-works" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm">Terms of Use</a>
+        <a href="../auth-login/RoleLogin.html" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Demo Role Login</a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Demo Role Access — ClinicNova</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f901f5b51a9945ab===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'healthcare-blue': '#2563EB',
+        'clinic-teal': '#0D9488',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#134E4A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-token': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-6 h-16 flex items-center justify-between">
+    <a href="../landing-desktop/LandingPage.html" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]">local_hospital</span>
+      </div>
+      <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">ClinicNova</span>
+    </a>
+    <a href="../landing-desktop/LandingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-lg">← Back to Home</a>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- Email & Password Login Card (No OTP) -->
+    <section class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 shadow-sm">
+      <h1 class="font-headline text-headline-lg text-light-on-surface mb-2" data-design-text-token="headline-lg">Sign In to ClinicNova</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant mb-6" data-design-text-token="body-md">Use your email and password to access your role-specific dashboard.</p>
+
+      <form class="flex flex-col gap-5" action="../patient-dashboard-desktop/PatientDashboard.html">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Email Address</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-light-outline text-[20px] absolute left-3 pointer-events-none">mail</span>
+            <input type="email" value="ananya.verma@example.in" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-light-outline text-[20px] absolute left-3 pointer-events-none">lock</span>
+            <input type="password" value="••••••••••" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </div>
+        </label>
+
+        <div class="flex items-center justify-between">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Remember me</span>
+          </label>
+          <a href="#reset" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Forgot Password?</a>
+        </div>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Sign In to Dashboard</span>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-6 border-t border-light-outline-variant flex items-center justify-between">
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">New to ClinicNova?</span>
+        <a href="../patient-dashboard-desktop/PatientDashboard.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Register New Patient Account</a>
+      </div>
+    </section>
+
+    <!-- Demo Role Quick-Access -->
+    <section class="lg:col-span-6 flex flex-col gap-4">
+      <div>
+        <h2 class="font-headline text-headline-md text-light-on-surface mb-1" data-design-text-token="headline-md">Demo Role Access</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">For exhibition &amp; evaluation: jump directly into any of the four role dashboards.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3">
+        <a href="../patient-dashboard-desktop/PatientDashboard.html" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-4 flex items-center justify-between gap-4 transition-colors duration-state-change">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">person</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Patient Portal — Ananya Verma</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">ananya.verma@example.in · Token A025</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-primary">arrow_forward</span>
+        </a>
+
+        <a href="../receptionist-queue-desktop/ReceptionistQueue.html" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-4 flex items-center justify-between gap-4 transition-colors duration-state-change">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">support_agent</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Receptionist Desk — Kavita Rao</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">reception@clinicnova.in · Queue &amp; Walk-ins</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-primary">arrow_forward</span>
+        </a>
+
+        <a href="../doctor-consultation-desktop/DoctorConsultation.html" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-4 flex items-center justify-between gap-4 transition-colors duration-state-change">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">stethoscope</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Doctor Workspace — Dr. Aarav Sharma</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">dr.aarav@clinicnova.in · General Medicine</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-primary">arrow_forward</span>
+        </a>
+
+        <a href="../admin-analytics-desktop/AdminAnalytics.html" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-4 flex items-center justify-between gap-4 transition-colors duration-state-change">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Clinic Admin — Rajesh Kulkarni</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">admin@clinicnova.in · Analytics &amp; Staff</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-primary">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>
