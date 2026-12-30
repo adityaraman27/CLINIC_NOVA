@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "ClinicNova",
+  "description": "Single-clinic healthcare management platform with appointment booking, sequential tokens, real-time queue tracking, rule-based waiting-time prediction, consultations, prescriptions, and analytics.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
