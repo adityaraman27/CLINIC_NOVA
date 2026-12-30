@@ -299,8 +299,16 @@ const AuditLogSchema = new Schema(
 
 const CounterSchema = new Schema({
   key: { type: String, required: true, unique: true },
-  value: { type: Number, default: 0 },
+  value: { type: Schema.Types.Mixed, default: 0 },
 });
+
+const AppStateSchema = new Schema(
+  {
+    key: { type: String, required: true, unique: true },
+    data: { type: Schema.Types.Mixed, required: true },
+  },
+  { timestamps: true }
+);
 
 export const ClinicModel = mongoose.models.Clinic || mongoose.model('Clinic', ClinicSchema);
 export const UserModel = mongoose.models.User || mongoose.model('User', UserSchema);
@@ -322,3 +330,4 @@ export const LaboratoryTestModel =
 export const FollowUpModel = mongoose.models.FollowUp || mongoose.model('FollowUp', FollowUpSchema);
 export const AuditLogModel = mongoose.models.AuditLog || mongoose.model('AuditLog', AuditLogSchema);
 export const CounterModel = mongoose.models.Counter || mongoose.model('Counter', CounterSchema);
+export const AppStateModel = mongoose.models.AppState || mongoose.model('AppState', AppStateSchema);
